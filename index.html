@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Photo Tangram</title>
+<meta name="description" content="Turn anything in a photo into a seven-piece tangram. Runs entirely in your browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Photo Tangram">
+<meta property="og:description" content="Turn anything in a photo into a seven-piece tangram. Runs entirely in your browser.">
+<meta property="og:image" content="https://ionicabizau.github.io/photo-tangram/docs/screenshot.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="icon.svg" alt="" width="30" height="30">Photo Tangram</h1>
+  <div class="tabs" role="group" aria-label="Kind of tangram" id="modes" hidden>
+    <button data-mode="set" aria-pressed="true">Seven pieces</button>
+    <button data-mode="mosaic" aria-pressed="false">Mosaic</button>
+  </div>
+  <a href="https://github.com/IonicaBizau/photo-tangram">Source</a>
+</header>
+
+<main>
+  <section id="stage" aria-label="Photo">
+    <canvas id="view" tabindex="0" aria-label="Photo with tangrams on top. Tap an object to turn it into a tangram. Arrow keys move the chosen piece, brackets turn it, F flips it." hidden></canvas>
+    <div id="empty">
+      <img src="icon.svg" alt="The seven tangram pieces packed in a square" width="220" height="220">
+      <h2>Seven pieces, any picture</h2>
+      <p>Choose a photo and the pieces of this square rearrange into what’s in it. The photo never leaves your device.</p>
+      <button class="primary" data-pick>Choose a photo</button>
+      <p class="small">or drop one here, or paste it</p>
+    </div>
+    <div id="pieceTools" role="group" aria-label="Chosen piece" hidden>
+      <button data-turn="-1">Turn left</button><button data-turn="1">Turn right</button><button data-flip>Flip</button>
+    </div>
+    <div id="status" role="status" hidden><span></span></div>
+  </section>
+
+  <aside>
+    <div id="setPanel" hidden>
+      <section>
+        <h2>In this photo</h2>
+        <ul id="objects"></ul>
+        <p class="small" id="hint">Tap anything else in the photo to add it.</p>
+      </section>
+      <section id="current" hidden>
+        <div class="score"><output id="score"></output><span id="scoreNote"></span></div>
+        <div class="row">
+          <button class="primary" id="again">Search longer</button>
+          <button id="fold" aria-pressed="false">Pack into square</button>
+        </div>
+        <div class="row"><button id="fix" aria-pressed="false">Fix the outline</button><button id="remove">Remove</button></div>
+        <div id="brush" hidden>
+          <div class="seg" role="group" aria-label="Brush"><button data-brush="1" aria-pressed="true">Add</button><button data-brush="0" aria-pressed="false">Erase</button></div>
+          <label>Brush size <input type="range" id="brushSize" min="6" max="90" value="28"></label>
+        </div>
+      </section>
+      <section>
+        <div class="field"><span id="l1">Behind the pieces</span><div class="seg" role="group" aria-labelledby="l1" data-set="backdrop"><button data-v="photo" aria-pressed="true">Photo</button><button data-v="outline" aria-pressed="false">Outline</button><button data-v="blank" aria-pressed="false">Nothing</button></div></div>
+        <div class="field"><span id="l2">Piece colours</span><div class="seg" role="group" aria-labelledby="l2" data-set="paint"><button data-v="painted" aria-pressed="true">Painted</button><button data-v="photo" aria-pressed="false">From photo</button></div></div>
+        <div class="field"><span id="l3">Piece angles</span><div class="seg" role="group" aria-labelledby="l3" data-set="angles"><button data-v="classic" aria-pressed="true">45° turns</button><button data-v="free" aria-pressed="false">Any angle</button></div></div>
+      </section>
+    </div>
+    <div id="mosaicPanel" hidden>
+      <section>
+        <h2>Mosaic</h2>
+        <label>Tangram squares across <output id="colsOut">28</output><input type="range" id="cols" min="6" max="72" value="28"></label>
+        <p id="mosaicNote"></p>
+      </section>
+    </div>
+    <section id="save" class="row" hidden><button id="png">Save PNG</button><button id="svg">Save SVG</button></section>
+    <section>
+      <h2 id="tryTitle">Or try one of these</h2>
+      <div id="samples">
+        <button data-sample="swan"><img src="samples/swan-thumb.jpg" alt="Swan" width="120" height="120"></button>
+        <button data-sample="cat"><img src="samples/cat-thumb.jpg" alt="Cat" width="120" height="120"></button>
+        <button data-sample="dog"><img src="samples/dog-thumb.jpg" alt="Dog" width="120" height="120"></button>
+        <button data-sample="teapot"><img src="samples/teapot-thumb.jpg" alt="Teapot" width="120" height="120"></button>
+        <button data-sample="geese"><img src="samples/geese-thumb.jpg" alt="Two geese" width="120" height="120"></button>
+      </div>
+      <button id="other" data-pick hidden>Choose another photo</button>
+    </section>
+  </aside>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<noscript>Photo Tangram needs JavaScript: all the work happens in your browser.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
